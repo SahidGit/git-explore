@@ -1,0 +1,48 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "d2069fa16adf",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "data/gem-reviews.schema.json",
+    "public/data/gems-history/2026-11.json",
+    "public/data/gems.json",
+    "scripts/evaluate-gems.mjs",
+    "scripts/seed-baseline.mjs",
+    "src/components/layouts/Hero.jsx",
+    "src/data/content/changelog.js",
+    "src/data/gemsManifest.js",
+    "tests/gems.test.mjs",
+    "vite.config.js"
+  ],
+  "sessions": [
+    {
+      "metadata": "/d2/069fa16adf/0/metadata.json",
+      "transcript": "/d2/069fa16adf/0/full.jsonl",
+      "content_hash": "/d2/069fa16adf/0/content_hash.txt",
+      "prompt": ""
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 139756,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 1864855,
+    "output_tokens": 23277,
+    "api_call_count": 45
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
