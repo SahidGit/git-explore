@@ -16,6 +16,9 @@ jobs:
   evaluate-and-publish:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
 
     steps:
       - name: Checkout Repository
@@ -42,22 +45,22 @@ jobs:
         if: success()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/evaluate-gems.mjs 2>&1 | tee /tmp/gems-eval.log
+        run: set -eo pipefail; node scripts/evaluate-gems.mjs 2>&1 | tee /tmp/gems-eval.log
 
       - name: Run Gems Test Suite
         id: test
         if: success()
-        run: node --test tests/gems.test.mjs 2>&1 | tee /tmp/gems-test.log
+        run: set -eo pipefail; node --test tests/gems.test.mjs 2>&1 | tee /tmp/gems-test.log
 
       - name: Run Lint Check
         id: lint
         if: success()
-        run: npm run lint 2>&1 | tee /tmp/gems-lint.log
+        run: set -eo pipefail; npm run lint 2>&1 | tee /tmp/gems-lint.log
 
       - name: Verify Production Build
         id: build
         if: success()
-        run: npm run build 2>&1 | tee /tmp/gems-build.log
+        run: set -eo pipefail; npm run build 2>&1 | tee /tmp/gems-build.log
 
       - name: Generate Current Year-Month String
         id: date
