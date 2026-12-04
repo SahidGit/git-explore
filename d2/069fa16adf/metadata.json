@@ -3,8 +3,10 @@
   "checkpoint_id": "d2069fa16adf",
   "strategy": "manual-commit",
   "branch": "main",
-  "checkpoints_count": 6,
+  "checkpoints_count": 7,
   "files_touched": [
+    ".github/workflows/gems-monthly.yml",
+    ".gitignore",
     "data/gem-reviews.schema.json",
     "public/data/gems-history/2026-11.json",
     "public/data/gems.json",
@@ -28,14 +30,20 @@
       "transcript": "/d2/069fa16adf/1/full.jsonl",
       "content_hash": "/d2/069fa16adf/1/content_hash.txt",
       "prompt": "/d2/069fa16adf/1/prompt.txt"
+    },
+    {
+      "metadata": "/d2/069fa16adf/2/metadata.json",
+      "transcript": "/d2/069fa16adf/2/full.jsonl",
+      "content_hash": "/d2/069fa16adf/2/content_hash.txt",
+      "prompt": ""
     }
   ],
   "token_usage": {
-    "input_tokens": 1004212,
+    "input_tokens": 1153058,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 14562550,
-    "output_tokens": 97575,
-    "api_call_count": 121
+    "cache_read_tokens": 15538862,
+    "output_tokens": 113748,
+    "api_call_count": 143
   },
   "redaction": {
     "replacements": 2,
