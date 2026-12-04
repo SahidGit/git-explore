@@ -1,0 +1,18 @@
+Check the latest branch of this repository , check the issue in the repo  , pinpoint the issue and make a plan to fixing it
+
+---
+
+Resolve the Gems baseline vs. Criteria v2 mismatch (unblocks monthly CI):
+
+---
+
+Fix pre-flight rate limit & schema bugs in the Gems pipeline:
+Add end to end tests , add fix the ui in hero section , min rate limit , also make sure to add tests
+
+---
+
+test the montly auto updated featuring new gems for certain criteria, add new gems for this month based on the criteria, make sure it auto runs next month , incase of build failed or run time error immediately create a new issue to the repo /teamwork
+
+---
+
+finish the task and push the latest changes , make sure all the tests are passed no runtime or build error
