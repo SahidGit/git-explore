@@ -1,0 +1,1 @@
+check the latest git logs and make sure no nuild failed, run until the gems section working perfectly, also after completing that , inspect the whole website and find issue make sure to list them in detailed and create new issue in the repo section . run until the task finished
