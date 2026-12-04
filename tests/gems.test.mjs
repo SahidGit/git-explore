@@ -980,8 +980,30 @@ describe('Monthly Workflow & CI Issue Automation Contract', () => {
     assert.ok(buildIdx < prIdx, 'build must run before create-pull-request');
   });
 
-  it('places CI-only failure issue creation as the final step with step outcomes and no date output dependency', async () => {
+  it('enables set -eo pipefail on every piped (| tee) step so failures are never swallowed', async () => {
     const raw = await fs.readFile(path.join(ROOT_DIR, '.github/workflows/gems-monthly.yml'), 'utf-8');
+    const normalized = raw.replace(/\r\n/g, '\n');
+    const steps = parseWorkflowSteps(normalized);
+
+    const pipedSteps = steps.filter((s) => s.run.includes('| tee'));
+    assert.ok(pipedSteps.length >= 4, 'Expected eval, test, lint, and build steps to pipe logs via tee');
+
+    assert.match(normalized, /defaults:\s*\n\s+run:\s*\n\s+shell:\s*bash\b/, 'Workflow job should default shell to bash');
+
+    for (const step of pipedSteps) {
+      assert.match(
+        step.run,
+        /\bset\s+-eo\s+pipefail\b/,
+        `Piped step "${step.name}" (${step.id}) must enable "set -eo pipefail" before "| tee"`
+      );
+    }
+  });
+
+  it('places CI-only failure issue creation as the final step with step outcomes and no date output dependency', async () => {
+    const [raw, evalScriptRaw] = await Promise.all([
+      fs.readFile(path.join(ROOT_DIR, '.github/workflows/gems-monthly.yml'), 'utf-8'),
+      fs.readFile(path.join(ROOT_DIR, 'scripts/evaluate-gems.mjs'), 'utf-8'),
+    ]);
     const steps = parseWorkflowSteps(raw);
     assert.ok(steps.length >= 2, 'Workflow must contain multiple steps');
 
@@ -990,10 +1012,19 @@ describe('Monthly Workflow & CI Issue Automation Contract', () => {
       finalStep.uses.includes('actions/github-script'),
       'Final step must use actions/github-script to create failure audit issues'
     );
-    assert.match(
+    assert.equal(
       finalStep.ifCond,
-      /failure\(\)\s*&&\s*env\.GITHUB_ACTIONS\s*==\s*['"]true['"]/,
-      'Issue creation step must be gated by if: failure() && env.GITHUB_ACTIONS == \'true\''
+      'failure()',
+      'Issue creation step must use "if: failure()" (env context is not populated in GitHub Actions if: conditions)'
+    );
+    assert.equal(
+      finalStep.ifCond.includes('env.GITHUB_ACTIONS'),
+      false,
+      'Issue creation if: condition must not reference env.GITHUB_ACTIONS'
+    );
+    assert.ok(
+      finalStep.raw.includes("process.env.GITHUB_ACTIONS !== 'true'"),
+      'Failure issue script must guard against non-CI runs via process.env.GITHUB_ACTIONS !== \'true\''
     );
 
     const buildIdx = steps.findIndex((s) => s.run.includes('npm run build'));
@@ -1025,6 +1056,12 @@ describe('Monthly Workflow & CI Issue Automation Contract', () => {
     assert.ok(
       finalStep.raw.includes('github.rest.issues.create'),
       'Failure issue step must call github.rest.issues.create'
+    );
+
+    assert.equal(
+      /issues\.create|\/issues\b/.test(evalScriptRaw),
+      false,
+      'Local evaluator scripts/evaluate-gems.mjs must not contain repository issue-creation logic'
     );
   });
 });

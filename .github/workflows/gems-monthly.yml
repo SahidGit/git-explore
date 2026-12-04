@@ -93,7 +93,7 @@ jobs:
 
       - name: Handle Failure - File Audit Issue
         id: failure_issue
-        if: failure() && env.GITHUB_ACTIONS == 'true'
+        if: failure()
         uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
         env:
           OUTCOME_CHECKOUT: ${{ steps.checkout.outcome }}
@@ -109,6 +109,11 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
         with:
           script: |
+            if (process.env.GITHUB_ACTIONS !== 'true') {
+              core.info('Skipping issue creation outside GitHub Actions.');
+              return;
+            }
+
             const fs = require('fs');
             const path = require('path');
 
