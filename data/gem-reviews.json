@@ -1,7 +1,7 @@
 {
   "$schema": "./gem-reviews.schema.json",
   "version": 1,
-  "updatedAt": "2026-11-01T00:00:00Z",
+  "updatedAt": "2026-12-04T19:20:00Z",
   "reviews": {
     "ripgrep": {
       "issueResponsiveness": {
@@ -85,6 +85,41 @@
         "verifiedAt": "2026-11-12T00:00:00Z",
         "reviewer": "editor-sahid",
         "notes": "Georgi Gerganov and ggerganov team maintain high daily commit and issue resolution pace."
+      }
+    },
+    "fd": {
+      "issueResponsiveness": {
+        "verifiedAt": "2026-12-04T19:20:00Z",
+        "reviewer": "editor-sahid",
+        "notes": "Verified active maintainer issue responses and PR merges in December 2026 (#2248-#2252)."
+      }
+    },
+    "fzf": {
+      "issueResponsiveness": {
+        "verifiedAt": "2026-12-04T19:20:00Z",
+        "reviewer": "editor-sahid",
+        "notes": "Verified junegunn actively responding to and closing issues in December 2026 (#4971, #4972)."
+      }
+    },
+    "yt-dlp": {
+      "issueResponsiveness": {
+        "verifiedAt": "2026-12-04T19:20:00Z",
+        "reviewer": "editor-sahid",
+        "notes": "Verified daily maintainer triage and issue comments across December 2026 (#18179-#18184)."
+      }
+    },
+    "syncthing": {
+      "issueResponsiveness": {
+        "verifiedAt": "2026-12-04T19:20:00Z",
+        "reviewer": "editor-sahid",
+        "notes": "Verified continuous maintainer issue triage and resolution in December 2026 (#10979, #10980)."
+      }
+    },
+    "vllm": {
+      "issueResponsiveness": {
+        "verifiedAt": "2026-12-04T19:20:00Z",
+        "reviewer": "editor-sahid",
+        "notes": "Verified high-velocity issue and PR triage by vLLM maintainers in December 2026."
       }
     }
   }

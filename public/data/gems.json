@@ -4,59 +4,24 @@
   "runSummary": {
     "evaluatedAt": "2026-11-19T17:14:49.180Z",
     "criteriaVersion": 2,
-    "totalEntries": 25,
+    "totalEntries": 23,
     "statusCounts": {
-      "eligible": 25,
-      "pendingReview": 0,
-      "belowThreshold": 0,
+      "eligible": 3,
+      "pendingReview": 5,
+      "belowThreshold": 15,
       "unavailable": 0,
       "unknown": 0
     },
     "staleCount": 0,
-    "apiCallsMade": 0,
-    "rateLimitRemaining": 5000,
+    "apiCallsMade": 94,
+    "rateLimitRemaining": 4927,
     "anomalyGuard": {
       "skipped": true,
-      "reason": "Baseline seed run: no prior state exists to compare"
+      "reason": "Baseline run: no prior state exists to compare"
     }
   },
   "changes": [],
   "items": [
-    {
-      "id": "entire",
-      "repo": "entire-io/entire",
-      "name": "Entire.io",
-      "category": "cli-devtools",
-      "tagline": "Git-native observability and session checkpoint layer for AI coding agents.",
-      "platforms": [
-        "macOS",
-        "Linux",
-        "Windows",
-        "CLI"
-      ],
-      "websiteUrl": "https://entire.io",
-      "downloadUrl": "https://github.com/entire-io/entire/releases",
-      "installCommand": "brew install entire/tap/entire && entire init",
-      "isUnderTheRadar": true,
-      "stars": 850,
-      "forks": 68,
-      "language": "Rust",
-      "license": "Open Source",
-      "topics": [
-        "cli-devtools",
-        "open-source",
-        "curated"
-      ],
-      "githubUrl": "https://github.com/entire-io/entire",
-      "avatarUrl": "https://github.com/entire-io.png?size=120",
-      "ownerLogin": "entire-io",
-      "tier": "under-the-radar",
-      "status": "eligible",
-      "stale": false,
-      "failingCriteria": [],
-      "verifiedReview": null,
-      "evaluatedAt": "2026-11-19T17:14:49.180Z"
-    },
     {
       "id": "opendots",
       "repo": "CopilotKit/OpenDots",
@@ -73,22 +38,35 @@
       "downloadUrl": "https://github.com/CopilotKit/OpenDots/releases",
       "installCommand": "npm install @copilotkit/opendots",
       "isUnderTheRadar": true,
-      "stars": 920,
-      "forks": 74,
-      "language": "Multi",
-      "license": "Open Source",
-      "topics": [
-        "under-the-radar",
-        "open-source",
-        "curated"
-      ],
+      "description": "Your always-on AI coworkers that move between text, calls, and Slack.",
+      "stars": 6872,
+      "forks": 1008,
+      "language": "TypeScript",
+      "license": "MIT",
+      "topics": [],
       "githubUrl": "https://github.com/CopilotKit/OpenDots",
-      "avatarUrl": "https://github.com/CopilotKit.png?size=120",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/131273140?v=4",
       "ownerLogin": "CopilotKit",
-      "tier": "under-the-radar",
-      "status": "eligible",
+      "tier": "gem",
+      "status": "below-threshold",
       "stale": false,
-      "failingCriteria": [],
+      "failingCriteria": [
+        {
+          "id": "min-repo-age",
+          "kind": "auto",
+          "detail": "Repository age (51 days) is below required 730 days for tier \"gem\""
+        },
+        {
+          "id": "tagged-release-required",
+          "kind": "auto",
+          "detail": "No tagged releases found (required for Legend and Gem tiers)"
+        },
+        {
+          "id": "issue-responsiveness",
+          "kind": "manual",
+          "detail": "Manual review required: issue responsiveness has not been verified"
+        }
+      ],
       "verifiedReview": null,
       "evaluatedAt": "2026-11-19T17:14:49.180Z"
     },
@@ -105,22 +83,35 @@
       "downloadUrl": "https://github.com/OffGridPete/Fieldwatch/releases",
       "installCommand": "git clone https://github.com/OffGridPete/Fieldwatch.git",
       "isUnderTheRadar": true,
-      "stars": 640,
-      "forks": 51,
-      "language": "Multi",
-      "license": "Open Source",
-      "topics": [
-        "under-the-radar",
-        "open-source",
-        "curated"
-      ],
+      "description": "Receive-only Wi-Fi and Bluetooth LE observer for Android. MIT.",
+      "stars": 5059,
+      "forks": 575,
+      "language": "Kotlin",
+      "license": "MIT",
+      "topics": [],
       "githubUrl": "https://github.com/OffGridPete/Fieldwatch",
-      "avatarUrl": "https://github.com/OffGridPete.png?size=120",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/318650424?v=4",
       "ownerLogin": "OffGridPete",
-      "tier": "under-the-radar",
-      "status": "eligible",
+      "tier": "gem",
+      "status": "below-threshold",
       "stale": false,
-      "failingCriteria": [],
+      "failingCriteria": [
+        {
+          "id": "min-repo-age",
+          "kind": "auto",
+          "detail": "Repository age (64 days) is below required 730 days for tier \"gem\""
+        },
+        {
+          "id": "min-recent-contributors",
+          "kind": "auto",
+          "detail": "Found only 1 recent contributor author(s) in sample (minimum 2 required for \"gem\")"
+        },
+        {
+          "id": "issue-responsiveness",
+          "kind": "manual",
+          "detail": "Manual review required: issue responsiveness has not been verified"
+        }
+      ],
       "verifiedReview": null,
       "evaluatedAt": "2026-11-19T17:14:49.180Z"
     },
@@ -138,22 +129,39 @@
       "downloadUrl": "https://github.com/Clearailhc/clearai-dsh/releases",
       "installCommand": "npm install -g clearai-dsh",
       "isUnderTheRadar": true,
-      "stars": 420,
-      "forks": 34,
-      "language": "Multi",
-      "license": "Open Source",
+      "description": "ClearAI：以本体为纲的原生 DSH 插件 —— 经证据核验的研究长成可浏览的领域本体。 · ClearAI: an ontology-first DSH agent preset — evidence-checked research that grows into a domain ontology.",
+      "stars": 700,
+      "forks": 18,
+      "language": "JavaScript",
+      "license": "Apache-2.0",
       "topics": [
-        "under-the-radar",
-        "open-source",
-        "curated"
+        "agent-preset",
+        "ai-agents",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "dsh-plugins",
+        "epistemic-loop",
+        "scientific-discovery"
       ],
       "githubUrl": "https://github.com/Clearailhc/clearai-dsh",
-      "avatarUrl": "https://github.com/Clearailhc.png?size=120",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/30255218?v=4",
       "ownerLogin": "Clearailhc",
       "tier": "under-the-radar",
-      "status": "eligible",
+      "status": "below-threshold",
       "stale": false,
-      "failingCriteria": [],
+      "failingCriteria": [
+        {
+          "id": "min-repo-age",
+          "kind": "auto",
+          "detail": "Repository age (68 days) is below required 180 days for tier \"under-the-radar\""
+        },
+        {
+          "id": "issue-responsiveness",
+          "kind": "manual",
+          "detail": "Manual review required: issue responsiveness has not been verified"
+        }
+      ],
       "verifiedReview": null,
       "evaluatedAt": "2026-11-19T17:14:49.180Z"
     },
@@ -170,22 +178,30 @@
       "downloadUrl": "https://github.com/willfaust/Madeira/releases",
       "installCommand": "brew install willfaust/madeira/cli",
       "isUnderTheRadar": true,
-      "stars": 780,
-      "forks": 62,
-      "language": "Multi",
-      "license": "Open Source",
-      "topics": [
-        "under-the-radar",
-        "open-source",
-        "curated"
-      ],
+      "description": "Run x86-64 Windows PC games on jailed iOS via FEX-Emu + Wine + DXMT",
+      "stars": 3376,
+      "forks": 458,
+      "language": "C",
+      "license": "GPL-3.0",
+      "topics": [],
       "githubUrl": "https://github.com/willfaust/Madeira",
-      "avatarUrl": "https://github.com/willfaust.png?size=120",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/39139570?v=4",
       "ownerLogin": "willfaust",
-      "tier": "under-the-radar",
-      "status": "eligible",
+      "tier": "gem",
+      "status": "below-threshold",
       "stale": false,
-      "failingCriteria": [],
+      "failingCriteria": [
+        {
+          "id": "min-repo-age",
+          "kind": "auto",
+          "detail": "Repository age (256 days) is below required 730 days for tier \"gem\""
+        },
+        {
+          "id": "issue-responsiveness",
+          "kind": "manual",
+          "detail": "Manual review required: issue responsiveness has not been verified"
+        }
+      ],
       "verifiedReview": null,
       "evaluatedAt": "2026-11-19T17:14:49.180Z"
     },
@@ -204,22 +220,51 @@
       "downloadUrl": "https://github.com/ThinkWatchProject/ThinkWatch-Lite/releases",
       "installCommand": "npm install -g thinkwatch-lite",
       "isUnderTheRadar": true,
-      "stars": 890,
-      "forks": 71,
-      "language": "Multi",
-      "license": "Open Source",
+      "description": "Local gateway for Claude Code, Codex and other AI clients on macOS, Windows and Linux: switch upstreams without touching clients, keep API keys from relays, cut off malicious tool calls, trace every request.",
+      "stars": 1000,
+      "forks": 8,
+      "language": "TypeScript",
+      "license": "MIT",
       "topics": [
-        "under-the-radar",
-        "open-source",
-        "curated"
+        "ai-gateway",
+        "anthropic",
+        "claude-code",
+        "codex",
+        "cost-monitoring",
+        "cost-tracking",
+        "cross-platform",
+        "linux",
+        "llm-cost",
+        "llm-gateway",
+        "llm-observability",
+        "llm-proxy",
+        "llm-usage",
+        "macos",
+        "openai",
+        "secret-redaction",
+        "system-tray",
+        "token-usage",
+        "usage-tracking",
+        "windows"
       ],
       "githubUrl": "https://github.com/ThinkWatchProject/ThinkWatch-Lite",
-      "avatarUrl": "https://github.com/ThinkWatchProject.png?size=120",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/273144823?v=4",
       "ownerLogin": "ThinkWatchProject",
-      "tier": "under-the-radar",
-      "status": "eligible",
+      "tier": "gem",
+      "status": "below-threshold",
       "stale": false,
-      "failingCriteria": [],
+      "failingCriteria": [
+        {
+          "id": "min-repo-age",
+          "kind": "auto",
+          "detail": "Repository age (68 days) is below required 730 days for tier \"gem\""
+        },
+        {
+          "id": "issue-responsiveness",
+          "kind": "manual",
+          "detail": "Manual review required: issue responsiveness has not been verified"
+        }
+      ],
       "verifiedReview": null,
       "evaluatedAt": "2026-11-19T17:14:49.180Z"
     },
@@ -239,22 +284,29 @@
       "downloadUrl": "https://github.com/GitHubSecurityLab/gh-secure/releases",
       "installCommand": "gh extension install GitHubSecurityLab/gh-secure",
       "isUnderTheRadar": true,
-      "stars": 950,
-      "forks": 76,
-      "language": "Multi",
-      "license": "Open Source",
+      "description": "A GitHub CLI extension to enable security features on repositories following best practices from GitHub Security Lab.",
+      "stars": 761,
+      "forks": 112,
+      "language": "Shell",
+      "license": "MIT",
       "topics": [
-        "under-the-radar",
-        "open-source",
-        "curated"
+        "gh-extension",
+        "security",
+        "security-tools"
       ],
       "githubUrl": "https://github.com/GitHubSecurityLab/gh-secure",
-      "avatarUrl": "https://github.com/GitHubSecurityLab.png?size=120",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/127101480?v=4",
       "ownerLogin": "GitHubSecurityLab",
       "tier": "under-the-radar",
-      "status": "eligible",
+      "status": "below-threshold",
       "stale": false,
-      "failingCriteria": [],
+      "failingCriteria": [
+        {
+          "id": "min-repo-age",
+          "kind": "auto",
+          "detail": "Repository age (141 days) is below required 180 days for tier \"under-the-radar\""
+        }
+      ],
       "verifiedReview": {
         "issueResponsiveness": {
           "verifiedAt": "2026-10-15T09:30:00Z",
@@ -289,22 +341,33 @@
       "microsoftStoreUrl": "https://apps.microsoft.com/detail/9nblggh4vvnh",
       "installCommand": "winget install VideoLAN.VLC",
       "isLegend": true,
-      "stars": 45000,
-      "forks": 3600,
-      "language": "Multi",
-      "license": "Open Source",
+      "description": "VLC media player - plays everything, runs anywhere. Code here: https://code.videolan.org/videolan/vlc",
+      "stars": 20694,
+      "forks": 6494,
+      "language": "C",
+      "license": "GPL-2.0",
       "topics": [
-        "essential-legends",
+        "c",
+        "framework",
+        "gplv2",
+        "lgpl",
+        "multimedia",
         "open-source",
-        "curated"
+        "vlc"
       ],
       "githubUrl": "https://github.com/videolan/vlc",
-      "avatarUrl": "https://github.com/videolan.png?size=120",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/1389585?v=4",
       "ownerLogin": "videolan",
       "tier": "legend",
-      "status": "eligible",
+      "status": "below-threshold",
       "stale": false,
-      "failingCriteria": [],
+      "failingCriteria": [
+        {
+          "id": "tagged-release-required",
+          "kind": "auto",
+          "detail": "No tagged releases found (required for Legend and Gem tiers)"
+        }
+      ],
       "verifiedReview": {
         "issueResponsiveness": {
           "verifiedAt": "2026-10-20T10:00:00Z",
@@ -333,56 +396,30 @@
       "microsoftStoreUrl": "https://apps.microsoft.com/detail/9ncv8n9v10q0",
       "installCommand": "winget install LocalSend.LocalSend",
       "isLegend": true,
-      "stars": 52000,
-      "forks": 4160,
-      "language": "Multi",
-      "license": "Open Source",
+      "description": "An open-source cross-platform alternative to AirDrop",
+      "stars": 102223,
+      "forks": 5945,
+      "language": "Dart",
+      "license": "Apache-2.0",
       "topics": [
-        "essential-legends",
-        "open-source",
-        "curated"
+        "dart",
+        "file-sharing",
+        "flutter",
+        "flutter-apps"
       ],
       "githubUrl": "https://github.com/localsend/localsend",
-      "avatarUrl": "https://github.com/localsend.png?size=120",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/120677616?v=4",
       "ownerLogin": "localsend",
       "tier": "legend",
-      "status": "eligible",
+      "status": "pending-review",
       "stale": false,
-      "failingCriteria": [],
-      "verifiedReview": null,
-      "evaluatedAt": "2026-11-19T17:14:49.180Z"
-    },
-    {
-      "id": "7zip",
-      "repo": "ipavlov/7zip",
-      "name": "7-Zip (Open Archive)",
-      "category": "essential-legends",
-      "tagline": "High-compression file archiver with unbreakable LZMA2 compression.",
-      "platforms": [
-        "Windows",
-        "Linux",
-        "macOS"
+      "failingCriteria": [
+        {
+          "id": "issue-responsiveness",
+          "kind": "manual",
+          "detail": "Manual review required: issue responsiveness has not been verified"
+        }
       ],
-      "websiteUrl": "https://www.7-zip.org",
-      "downloadUrl": "https://www.7-zip.org/download.html",
-      "installCommand": "winget install 7zip.7zip",
-      "isLegend": true,
-      "stars": 38000,
-      "forks": 3040,
-      "language": "Multi",
-      "license": "Open Source",
-      "topics": [
-        "essential-legends",
-        "open-source",
-        "curated"
-      ],
-      "githubUrl": "https://github.com/ipavlov/7zip",
-      "avatarUrl": "https://github.com/ipavlov.png?size=120",
-      "ownerLogin": "ipavlov",
-      "tier": "legend",
-      "status": "eligible",
-      "stale": false,
-      "failingCriteria": [],
       "verifiedReview": null,
       "evaluatedAt": "2026-11-19T17:14:49.180Z"
     },
@@ -400,22 +437,46 @@
       "microsoftStoreUrl": "https://apps.microsoft.com/detail/9nblggh4z1sp",
       "installCommand": "winget install ShareX.ShareX",
       "isLegend": true,
-      "stars": 29000,
-      "forks": 2320,
-      "language": "Multi",
-      "license": "Open Source",
+      "description": "ShareX is a free and open-source application that enables users to capture or record any area of their screen with a single keystroke. It also supports uploading images, text, and various file types to a wide range of destinations.",
+      "stars": 41683,
+      "forks": 4135,
+      "language": "C#",
+      "license": "GPL-3.0",
       "topics": [
-        "essential-legends",
-        "open-source",
-        "curated"
+        "avalonia",
+        "capture",
+        "color-picker",
+        "csharp",
+        "dropbox",
+        "file-sharing",
+        "file-upload",
+        "ftp",
+        "gif",
+        "gif-recorder",
+        "image-annotation",
+        "ocr",
+        "productivity",
+        "region-capture",
+        "screen-capture",
+        "screen-recorder",
+        "screenshot",
+        "share",
+        "sharex",
+        "url-shortener"
       ],
       "githubUrl": "https://github.com/ShareX/ShareX",
-      "avatarUrl": "https://github.com/ShareX.png?size=120",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/5548736?v=4",
       "ownerLogin": "ShareX",
       "tier": "legend",
-      "status": "eligible",
+      "status": "pending-review",
       "stale": false,
-      "failingCriteria": [],
+      "failingCriteria": [
+        {
+          "id": "issue-responsiveness",
+          "kind": "manual",
+          "detail": "Manual review required: issue responsiveness has not been verified"
+        }
+      ],
       "verifiedReview": null,
       "evaluatedAt": "2026-11-19T17:14:49.180Z"
     },
@@ -435,22 +496,34 @@
       "microsoftStoreUrl": "https://apps.microsoft.com/detail/9n07h6c8411b",
       "installCommand": "winget install HandBrake.HandBrake",
       "isLegend": true,
-      "stars": 24000,
-      "forks": 1920,
-      "language": "Multi",
-      "license": "Open Source",
+      "description": "HandBrake's development repository ",
+      "stars": 25238,
+      "forks": 1774,
+      "language": "C",
+      "license": "NOASSERTION",
       "topics": [
-        "essential-legends",
-        "open-source",
-        "curated"
+        "gplv2",
+        "multi-platform",
+        "video-transcoding"
       ],
       "githubUrl": "https://github.com/HandBrake/HandBrake",
-      "avatarUrl": "https://github.com/HandBrake.png?size=120",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/627269?v=4",
       "ownerLogin": "HandBrake",
       "tier": "legend",
-      "status": "eligible",
+      "status": "below-threshold",
       "stale": false,
-      "failingCriteria": [],
+      "failingCriteria": [
+        {
+          "id": "osi-approved-license",
+          "kind": "auto",
+          "detail": "Unrecognized or missing license (NOASSERTION)"
+        },
+        {
+          "id": "issue-responsiveness",
+          "kind": "manual",
+          "detail": "Manual review required: issue responsiveness has not been verified"
+        }
+      ],
       "verifiedReview": null,
       "evaluatedAt": "2026-11-19T17:14:49.180Z"
     },
@@ -468,19 +541,37 @@
       "downloadUrl": "https://www.bleachbit.org/download",
       "installCommand": "winget install BleachBit.BleachBit",
       "isLegend": true,
-      "stars": 18000,
-      "forks": 1440,
-      "language": "Multi",
-      "license": "Open Source",
+      "description": "BleachBit system cleaner for Windows and Linux",
+      "stars": 7687,
+      "forks": 494,
+      "language": "Python",
+      "license": "GPL-3.0",
       "topics": [
-        "essential-legends",
+        "antiforensics",
+        "bleachbit",
+        "ccleaner-alternative",
+        "cleaner",
+        "cross-platform",
+        "desktop-app",
+        "disk-cleaner",
+        "free",
+        "gplv3",
+        "gui",
+        "linux",
+        "linux-desktop",
         "open-source",
-        "curated"
+        "privacy",
+        "python",
+        "security",
+        "system-cleaner",
+        "tui",
+        "windows",
+        "windows-desktop"
       ],
       "githubUrl": "https://github.com/bleachbit/bleachbit",
-      "avatarUrl": "https://github.com/bleachbit.png?size=120",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/11513530?v=4",
       "ownerLogin": "bleachbit",
-      "tier": "legend",
+      "tier": "gem",
       "status": "eligible",
       "stale": false,
       "failingCriteria": [],
@@ -511,22 +602,34 @@
       ],
       "downloadUrl": "https://github.com/jesseduffield/lazygit/releases",
       "installCommand": "brew install lazygit",
-      "stars": 49000,
-      "forks": 3920,
-      "language": "Rust",
-      "license": "Open Source",
+      "description": "simple terminal UI for git commands",
+      "stars": 84309,
+      "forks": 3251,
+      "language": "Go",
+      "license": "MIT",
       "topics": [
-        "cli-devtools",
-        "open-source",
-        "curated"
+        "cli",
+        "git",
+        "terminal"
       ],
       "githubUrl": "https://github.com/jesseduffield/lazygit",
-      "avatarUrl": "https://github.com/jesseduffield.png?size=120",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/8456633?v=4",
       "ownerLogin": "jesseduffield",
       "tier": "legend",
-      "status": "eligible",
+      "status": "below-threshold",
       "stale": false,
-      "failingCriteria": [],
+      "failingCriteria": [
+        {
+          "id": "min-recent-contributors",
+          "kind": "auto",
+          "detail": "Found only 3 recent contributor author(s) in sample (minimum 5 required for \"legend\")"
+        },
+        {
+          "id": "issue-responsiveness",
+          "kind": "manual",
+          "detail": "Manual review required: issue responsiveness has not been verified"
+        }
+      ],
       "verifiedReview": null,
       "evaluatedAt": "2026-11-19T17:14:49.180Z"
     },
@@ -544,22 +647,38 @@
       "websiteUrl": "https://starship.rs",
       "downloadUrl": "https://starship.rs/guide/#%F0%9F%9A%80-installation",
       "installCommand": "cargo install starship --locked",
-      "stars": 46000,
-      "forks": 3680,
+      "description": "☄🌌️  The minimal, blazing-fast, and infinitely customizable prompt for any shell!",
+      "stars": 61165,
+      "forks": 2899,
       "language": "Rust",
-      "license": "Open Source",
+      "license": "ISC",
       "topics": [
-        "cli-devtools",
-        "open-source",
-        "curated"
+        "bash",
+        "fish",
+        "fish-prompt",
+        "fish-theme",
+        "oh-my-zsh",
+        "powershell",
+        "rust",
+        "shell-prompt",
+        "starship",
+        "zsh",
+        "zsh-prompt",
+        "zsh-theme"
       ],
       "githubUrl": "https://github.com/starship/starship",
-      "avatarUrl": "https://github.com/starship.png?size=120",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/49654870?v=4",
       "ownerLogin": "starship",
       "tier": "legend",
-      "status": "eligible",
+      "status": "pending-review",
       "stale": false,
-      "failingCriteria": [],
+      "failingCriteria": [
+        {
+          "id": "issue-responsiveness",
+          "kind": "manual",
+          "detail": "Manual review required: issue responsiveness has not been verified"
+        }
+      ],
       "verifiedReview": null,
       "evaluatedAt": "2026-11-19T17:14:49.180Z"
     },
@@ -576,17 +695,25 @@
       ],
       "downloadUrl": "https://github.com/BurntSushi/ripgrep/releases",
       "installCommand": "cargo install ripgrep",
-      "stars": 49500,
-      "forks": 3960,
+      "description": "ripgrep recursively searches directories for a regex pattern while respecting your gitignore",
+      "stars": 70774,
+      "forks": 3488,
       "language": "Rust",
-      "license": "Open Source",
+      "license": "Unlicense",
       "topics": [
-        "cli-devtools",
-        "open-source",
-        "curated"
+        "cli",
+        "command-line",
+        "command-line-tool",
+        "gitignore",
+        "grep",
+        "recursively-search",
+        "regex",
+        "ripgrep",
+        "rust",
+        "search"
       ],
       "githubUrl": "https://github.com/BurntSushi/ripgrep",
-      "avatarUrl": "https://github.com/BurntSushi.png?size=120",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/456674?v=4",
       "ownerLogin": "BurntSushi",
       "tier": "legend",
       "status": "eligible",
@@ -613,22 +740,46 @@
       ],
       "downloadUrl": "https://github.com/ajeetdsouza/zoxide/releases",
       "installCommand": "cargo install zoxide --locked",
-      "stars": 22000,
-      "forks": 1760,
+      "description": "A smarter cd command. Supports all major shells.",
+      "stars": 41010,
+      "forks": 1046,
       "language": "Rust",
-      "license": "Open Source",
+      "license": "MIT",
       "topics": [
-        "cli-devtools",
-        "open-source",
-        "curated"
+        "autojump",
+        "bash",
+        "cli",
+        "command-line",
+        "command-line-tool",
+        "elvish",
+        "fasd",
+        "fish",
+        "fish-shell",
+        "fzf",
+        "hacktoberfest",
+        "jump",
+        "nushell",
+        "powershell",
+        "rust",
+        "shell",
+        "xonsh",
+        "xontrib",
+        "z",
+        "zsh"
       ],
       "githubUrl": "https://github.com/ajeetdsouza/zoxide",
-      "avatarUrl": "https://github.com/ajeetdsouza.png?size=120",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/1777663?v=4",
       "ownerLogin": "ajeetdsouza",
       "tier": "legend",
-      "status": "eligible",
+      "status": "pending-review",
       "stale": false,
-      "failingCriteria": [],
+      "failingCriteria": [
+        {
+          "id": "issue-responsiveness",
+          "kind": "manual",
+          "detail": "Manual review required: issue responsiveness has not been verified"
+        }
+      ],
       "verifiedReview": null,
       "evaluatedAt": "2026-11-19T17:14:49.180Z"
     },
@@ -646,22 +797,40 @@
       "websiteUrl": "https://ollama.com",
       "downloadUrl": "https://ollama.com/download",
       "installCommand": "curl -fsSL https://ollama.com/install.sh | sh",
-      "stars": 110000,
-      "forks": 8800,
-      "language": "Multi",
-      "license": "Open Source",
+      "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+      "stars": 189123,
+      "forks": 19394,
+      "language": "Go",
+      "license": "MIT",
       "topics": [
-        "ai-local",
-        "open-source",
-        "curated"
+        "deepseek",
+        "gemma",
+        "glm",
+        "go",
+        "golang",
+        "gpt-oss",
+        "llama",
+        "llm",
+        "llms",
+        "minimax",
+        "mistral",
+        "muse",
+        "ollama",
+        "qwen"
       ],
       "githubUrl": "https://github.com/ollama/ollama",
-      "avatarUrl": "https://github.com/ollama.png?size=120",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/151674099?v=4",
       "ownerLogin": "ollama",
       "tier": "legend",
-      "status": "eligible",
+      "status": "pending-review",
       "stale": false,
-      "failingCriteria": [],
+      "failingCriteria": [
+        {
+          "id": "issue-responsiveness",
+          "kind": "manual",
+          "detail": "Manual review required: issue responsiveness has not been verified"
+        }
+      ],
       "verifiedReview": null,
       "evaluatedAt": "2026-11-19T17:14:49.180Z"
     },
@@ -679,22 +848,39 @@
       "websiteUrl": "https://jan.ai",
       "downloadUrl": "https://jan.ai/download",
       "installCommand": "winget install JanDevel.Jan",
-      "stars": 27000,
-      "forks": 2160,
-      "language": "Multi",
-      "license": "Open Source",
+      "description": "Jan is an open source alternative to ChatGPT that runs 100% offline on your computer.",
+      "stars": 46412,
+      "forks": 3322,
+      "language": "Rust",
+      "license": "NOASSERTION",
       "topics": [
-        "ai-local",
+        "chatgpt",
+        "gpt",
+        "llamacpp",
+        "llm",
+        "localai",
         "open-source",
-        "curated"
+        "self-hosted",
+        "tauri"
       ],
       "githubUrl": "https://github.com/janhq/jan",
-      "avatarUrl": "https://github.com/janhq.png?size=120",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/102363196?v=4",
       "ownerLogin": "janhq",
       "tier": "legend",
-      "status": "eligible",
+      "status": "below-threshold",
       "stale": false,
-      "failingCriteria": [],
+      "failingCriteria": [
+        {
+          "id": "osi-approved-license",
+          "kind": "auto",
+          "detail": "Unrecognized or missing license (NOASSERTION)"
+        },
+        {
+          "id": "issue-responsiveness",
+          "kind": "manual",
+          "detail": "Manual review required: issue responsiveness has not been verified"
+        }
+      ],
       "verifiedReview": null,
       "evaluatedAt": "2026-11-19T17:14:49.180Z"
     },
@@ -711,22 +897,36 @@
       ],
       "downloadUrl": "https://github.com/danielmiessler/fabric/releases",
       "installCommand": "go install github.com/danielmiessler/fabric@latest",
-      "stars": 28000,
-      "forks": 2240,
-      "language": "Multi",
-      "license": "Open Source",
+      "description": "Fabric is an open-source framework for augmenting humans using AI. It provides a modular system for solving specific problems using a crowdsourced set of AI prompts that can be used anywhere.",
+      "stars": 44853,
+      "forks": 4384,
+      "language": "Go",
+      "license": "MIT",
       "topics": [
-        "ai-local",
-        "open-source",
-        "curated"
+        "ai",
+        "augmentation",
+        "flourishing",
+        "life",
+        "work"
       ],
-      "githubUrl": "https://github.com/danielmiessler/fabric",
-      "avatarUrl": "https://github.com/danielmiessler.png?size=120",
+      "githubUrl": "https://github.com/danielmiessler/Fabric",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/50654?v=4",
       "ownerLogin": "danielmiessler",
       "tier": "legend",
-      "status": "eligible",
+      "status": "below-threshold",
       "stale": false,
-      "failingCriteria": [],
+      "failingCriteria": [
+        {
+          "id": "min-repo-age",
+          "kind": "auto",
+          "detail": "Repository age (1050 days) is below required 1095 days for tier \"legend\""
+        },
+        {
+          "id": "issue-responsiveness",
+          "kind": "manual",
+          "detail": "Manual review required: issue responsiveness has not been verified"
+        }
+      ],
       "verifiedReview": null,
       "evaluatedAt": "2026-11-19T17:14:49.180Z"
     },
@@ -746,18 +946,17 @@
       "downloadUrl": "https://github.com/ggerganov/llama.cpp/releases",
       "installCommand": "brew install llama.cpp",
       "isLegend": true,
-      "stars": 69000,
-      "forks": 5520,
-      "language": "Multi",
-      "license": "Open Source",
+      "description": "LLM inference in C/C++",
+      "stars": 137291,
+      "forks": 26533,
+      "language": "C++",
+      "license": "MIT",
       "topics": [
-        "ai-local",
-        "open-source",
-        "curated"
+        "ggml"
       ],
-      "githubUrl": "https://github.com/ggerganov/llama.cpp",
-      "avatarUrl": "https://github.com/ggerganov.png?size=120",
-      "ownerLogin": "ggerganov",
+      "githubUrl": "https://github.com/ggml-org/llama.cpp",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/134263123?v=4",
+      "ownerLogin": "ggml-org",
       "tier": "legend",
       "status": "eligible",
       "stale": false,
@@ -785,22 +984,25 @@
       "downloadUrl": "https://kdenlive.org/download/",
       "installCommand": "winget install KDE.Kdenlive",
       "isLegend": true,
-      "stars": 15000,
-      "forks": 1200,
-      "language": "Multi",
-      "license": "Open Source",
-      "topics": [
-        "essential-legends",
-        "open-source",
-        "curated"
-      ],
+      "description": "Free and open source video editor, based on MLT Framework and KDE Frameworks",
+      "stars": 6256,
+      "forks": 602,
+      "language": "C++",
+      "license": "GPL-3.0",
+      "topics": [],
       "githubUrl": "https://github.com/KDE/kdenlive",
-      "avatarUrl": "https://github.com/KDE.png?size=120",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/14312869?v=4",
       "ownerLogin": "KDE",
-      "tier": "legend",
-      "status": "eligible",
+      "tier": "gem",
+      "status": "below-threshold",
       "stale": false,
-      "failingCriteria": [],
+      "failingCriteria": [
+        {
+          "id": "tagged-release-required",
+          "kind": "auto",
+          "detail": "No tagged releases found (required for Legend and Gem tiers)"
+        }
+      ],
       "verifiedReview": {
         "issueResponsiveness": {
           "verifiedAt": "2026-11-05T00:00:00Z",
@@ -824,22 +1026,39 @@
       "downloadUrl": "https://github.com/Stirling-Tools/Stirling-PDF/releases",
       "installCommand": "docker run -d -p 8080:8080 frooodle/s-pdf:latest",
       "isLegend": true,
-      "stars": 44000,
-      "forks": 3520,
-      "language": "Multi",
-      "license": "Open Source",
+      "description": "#1 PDF Application on GitHub that lets you edit PDFs on any device anywhere",
+      "stars": 98126,
+      "forks": 9348,
+      "language": "TypeScript",
+      "license": "NOASSERTION",
       "topics": [
-        "essential-legends",
-        "open-source",
-        "curated"
+        "docker",
+        "hacktoberfest",
+        "java",
+        "pdf",
+        "pdf-converter",
+        "pdf-editor",
+        "pdf-manipulation",
+        "pdf-merger",
+        "pdf-ocr",
+        "pdf-tools",
+        "pdf-web-apps",
+        "pdfmerger",
+        "self-hosted"
       ],
       "githubUrl": "https://github.com/Stirling-Tools/Stirling-PDF",
-      "avatarUrl": "https://github.com/Stirling-Tools.png?size=120",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/139791695?v=4",
       "ownerLogin": "Stirling-Tools",
       "tier": "legend",
-      "status": "eligible",
+      "status": "below-threshold",
       "stale": false,
-      "failingCriteria": [],
+      "failingCriteria": [
+        {
+          "id": "osi-approved-license",
+          "kind": "auto",
+          "detail": "Unrecognized or missing license (NOASSERTION)"
+        }
+      ],
       "verifiedReview": {
         "issueResponsiveness": {
           "verifiedAt": "2026-11-08T00:00:00Z",
@@ -864,22 +1083,38 @@
       "installCommand": "winget install KeePassXCTeam.KeePassXC",
       "isSecuritySensitive": true,
       "isLegend": true,
-      "stars": 23000,
-      "forks": 1840,
-      "language": "Multi",
-      "license": "Open Source",
+      "description": "KeePassXC is a cross-platform community-driven port of the Windows application “KeePass Password Safe”.",
+      "stars": 30390,
+      "forks": 2105,
+      "language": "C++",
+      "license": "NOASSERTION",
       "topics": [
-        "essential-legends",
-        "open-source",
-        "curated"
+        "cross-platform",
+        "hacktoberfest",
+        "keepass",
+        "keepassxc",
+        "linux",
+        "macos",
+        "password",
+        "password-manager",
+        "privacy",
+        "security",
+        "windows",
+        "yubikey"
       ],
       "githubUrl": "https://github.com/keepassxreboot/keepassxc",
-      "avatarUrl": "https://github.com/keepassxreboot.png?size=120",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/22534815?v=4",
       "ownerLogin": "keepassxreboot",
       "tier": "legend",
-      "status": "eligible",
+      "status": "below-threshold",
       "stale": false,
-      "failingCriteria": [],
+      "failingCriteria": [
+        {
+          "id": "osi-approved-license",
+          "kind": "auto",
+          "detail": "Unrecognized or missing license (NOASSERTION)"
+        }
+      ],
       "verifiedReview": {
         "issueResponsiveness": {
           "verifiedAt": "2026-11-10T12:00:00Z",
@@ -908,22 +1143,36 @@
       "downloadUrl": "https://github.com/mifi/lossless-cut/releases",
       "installCommand": "winget install mifi.lossless-cut",
       "isLegend": true,
-      "stars": 26000,
-      "forks": 2080,
-      "language": "Multi",
-      "license": "Open Source",
+      "description": "The swiss army knife of lossless video/audio editing",
+      "stars": 46710,
+      "forks": 2406,
+      "language": "TypeScript",
+      "license": "GPL-2.0",
       "topics": [
-        "essential-legends",
-        "open-source",
-        "curated"
+        "codec",
+        "cut",
+        "editor",
+        "ffmpeg",
+        "lossless",
+        "losslesscut",
+        "player",
+        "video",
+        "video-editor",
+        "video-files"
       ],
       "githubUrl": "https://github.com/mifi/lossless-cut",
-      "avatarUrl": "https://github.com/mifi.png?size=120",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/402547?v=4",
       "ownerLogin": "mifi",
       "tier": "legend",
-      "status": "eligible",
+      "status": "below-threshold",
       "stale": false,
-      "failingCriteria": [],
+      "failingCriteria": [
+        {
+          "id": "min-recent-contributors",
+          "kind": "auto",
+          "detail": "Found only 4 recent contributor author(s) in sample (minimum 5 required for \"legend\")"
+        }
+      ],
       "verifiedReview": {
         "issueResponsiveness": {
           "verifiedAt": "2026-11-02T00:00:00Z",

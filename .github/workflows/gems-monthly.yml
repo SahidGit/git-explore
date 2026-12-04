@@ -19,12 +19,14 @@ jobs:
 
     steps:
       - name: Checkout Repository
+        id: checkout
         # actions/checkout v4.2.2 pinned to commit SHA
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
 
       - name: Setup Node.js 20
+        id: setup_node
         # actions/setup-node v4.1.0 pinned to commit SHA
         uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af
         with:
@@ -32,47 +34,38 @@ jobs:
           cache: 'npm'
 
       - name: Install Dependencies
+        id: install
         run: npm ci
 
       - name: Run Monthly Gems Evaluator
         id: eval
+        if: success()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/evaluate-gems.mjs
+        run: node scripts/evaluate-gems.mjs 2>&1 | tee /tmp/gems-eval.log
 
       - name: Run Gems Test Suite
+        id: test
         if: success()
-        run: node --test tests/gems.test.mjs
+        run: node --test tests/gems.test.mjs 2>&1 | tee /tmp/gems-test.log
 
-      - name: Handle Failure - File Audit Issue
-        if: failure()
-        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
-        with:
-          script: |
-            const fs = require('fs');
-            let anomalyReport = 'No anomaly report generated.';
-            try {
-              const files = fs.readdirSync('reports');
-              const reportFile = files.find(f => f.startsWith('gems-anomaly-') || f.startsWith('gems-eval-partial'));
-              if (reportFile) {
-                anomalyReport = fs.readFileSync(`reports/${reportFile}`, 'utf8');
-              }
-            } catch (e) {}
+      - name: Run Lint Check
+        id: lint
+        if: success()
+        run: npm run lint 2>&1 | tee /tmp/gems-lint.log
 
-            await github.rest.issues.create({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              title: `[ALERT] Monthly Gems Evaluation Failed (${new Date().toISOString().slice(0, 7)})`,
-              body: `### Monthly Gems Evaluation Run Failed\n\nThe automated run on \`${new Date().toISOString()}\` exited with an error. No data was published to \`public/data/gems.json\`.\n\n#### Failure Diagnostics:\n\`\`\`json\n${anomalyReport.slice(0, 3000)}\n\`\`\`\n\nPlease check the workflow run logs for full details.`,
-              labels: ['gems', 'automated-alert']
-            });
+      - name: Verify Production Build
+        id: build
+        if: success()
+        run: npm run build 2>&1 | tee /tmp/gems-build.log
 
       - name: Generate Current Year-Month String
-        if: success()
         id: date
+        if: success()
         run: echo "month=$(date -u +'%Y-%m')" >> $GITHUB_OUTPUT
 
       - name: Open Pull Request on Branch Protection
+        id: pr
         if: success()
         # peter-evans/create-pull-request v7.0.5 pinned to commit SHA
         uses: peter-evans/create-pull-request@5e914681df9dc83aa4e4905692ca88beb2f9e91f
@@ -90,7 +83,136 @@ jobs:
             - **Snapshot File:** `public/data/gems-history/${{ steps.date.outputs.month }}.json`
             - **Active Dataset:** `public/data/gems.json`
             
-            All test suites passed and the anomaly guard verified that status churn remained under the 25% threshold.
+            All test suites, lint checks, and production build checks passed, and the anomaly guard verified that status churn remained under the 25% threshold.
           labels: |
             gems
             monthly-refresh
+
+      - name: Handle Failure - File Audit Issue
+        id: failure_issue
+        if: failure() && env.GITHUB_ACTIONS == 'true'
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        env:
+          OUTCOME_CHECKOUT: ${{ steps.checkout.outcome }}
+          OUTCOME_SETUP_NODE: ${{ steps.setup_node.outcome }}
+          OUTCOME_INSTALL: ${{ steps.install.outcome }}
+          OUTCOME_EVAL: ${{ steps.eval.outcome }}
+          OUTCOME_TEST: ${{ steps.test.outcome }}
+          OUTCOME_LINT: ${{ steps.lint.outcome }}
+          OUTCOME_BUILD: ${{ steps.build.outcome }}
+          OUTCOME_DATE: ${{ steps.date.outcome }}
+          OUTCOME_PR: ${{ steps.pr.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          EVENT_NAME: ${{ github.event_name }}
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+
+            const now = new Date();
+            const timestamp = now.toISOString();
+            const month = timestamp.slice(0, 7);
+
+            const trackedSteps = [
+              { id: 'checkout', label: 'Checkout Repository', outcome: process.env.OUTCOME_CHECKOUT || 'unknown' },
+              { id: 'setup_node', label: 'Setup Node.js 20', outcome: process.env.OUTCOME_SETUP_NODE || 'unknown' },
+              { id: 'install', label: 'Install Dependencies', outcome: process.env.OUTCOME_INSTALL || 'unknown' },
+              { id: 'eval', label: 'Run Monthly Gems Evaluator', outcome: process.env.OUTCOME_EVAL || 'unknown', logPath: '/tmp/gems-eval.log' },
+              { id: 'test', label: 'Run Gems Test Suite', outcome: process.env.OUTCOME_TEST || 'unknown', logPath: '/tmp/gems-test.log' },
+              { id: 'lint', label: 'Run Lint Check', outcome: process.env.OUTCOME_LINT || 'unknown', logPath: '/tmp/gems-lint.log' },
+              { id: 'build', label: 'Verify Production Build', outcome: process.env.OUTCOME_BUILD || 'unknown', logPath: '/tmp/gems-build.log' },
+              { id: 'date', label: 'Generate Current Year-Month String', outcome: process.env.OUTCOME_DATE || 'unknown' },
+              { id: 'pr', label: 'Open Pull Request on Branch Protection', outcome: process.env.OUTCOME_PR || 'unknown' },
+            ];
+
+            const failedSteps = trackedSteps
+              .filter((step) => step.outcome === 'failure')
+              .map((step) => step.id);
+
+            const statusRows = trackedSteps.map(
+              (step) => `| ${step.label} | \`${step.id}\` | \`${step.outcome}\` |`
+            );
+            const statusSummary = [
+              '| Step | ID | Outcome |',
+              '| --- | --- | --- |',
+              ...statusRows,
+            ].join('\n');
+
+            let reportsSection = '';
+            try {
+              if (fs.existsSync('reports')) {
+                const reportFiles = fs
+                  .readdirSync('reports')
+                  .filter((f) => f.startsWith('gems-anomaly-') || f.startsWith('gems-eval-partial'))
+                  .sort();
+                if (reportFiles.length > 0) {
+                  const reportBlocks = reportFiles.map((file) => {
+                    const content = fs.readFileSync(path.join('reports', file), 'utf8').slice(0, 4000);
+                    return `##### \`reports/${file}\`\n\`\`\`json\n${content}\n\`\`\``;
+                  });
+                  reportsSection = `#### Evaluator Reports\n${reportBlocks.join('\n\n')}`;
+                }
+              }
+            } catch (err) {
+              reportsSection = `#### Evaluator Reports\nFailed to inspect \`reports/\`: ${err.message}`;
+            }
+
+            const logBlocks = [];
+            for (const step of trackedSteps) {
+              if (!step.logPath) continue;
+              if (step.outcome !== 'failure' && failedSteps.length > 0) continue;
+              try {
+                if (fs.existsSync(step.logPath)) {
+                  const raw = fs.readFileSync(step.logPath, 'utf8');
+                  const trimmed = raw.trim();
+                  if (trimmed) {
+                    const tail = trimmed.length > 6000 ? `... (truncated)\n${trimmed.slice(-6000)}` : trimmed;
+                    logBlocks.push(`##### \`${step.logPath}\` (\`${step.id}\`)\n\`\`\`text\n${tail}\n\`\`\``);
+                  }
+                }
+              } catch (err) {
+                logBlocks.push(`##### \`${step.logPath}\` (\`${step.id}\`)\nUnable to read log: ${err.message}`);
+              }
+            }
+
+            const logsSection =
+              logBlocks.length > 0
+                ? `#### Step Failure Logs\n${logBlocks.join('\n\n')}`
+                : '#### Step Failure Logs\nNo captured step log output available.';
+
+            const failedSummary = failedSteps.join(', ') || 'unknown';
+            const runUrl = process.env.RUN_URL || 'N/A';
+            const eventName = process.env.EVENT_NAME || 'unknown';
+
+            const sections = [
+              '### Monthly Gems CI Workflow Failed',
+              [
+                `- **Timestamp (UTC):** \`${timestamp}\``,
+                `- **Month:** \`${month}\``,
+                `- **Event:** \`${eventName}\``,
+                `- **Failed Step(s):** \`${failedSummary}\``,
+                `- **Workflow Run:** ${runUrl}`,
+              ].join('\n'),
+              `#### Step Status Summary\n${statusSummary}`,
+            ];
+
+            if (reportsSection) {
+              sections.push(reportsSection);
+            }
+
+            sections.push(logsSection);
+            sections.push(`Please inspect the [workflow run logs](${runUrl}) for full details.`);
+
+            let body = sections.join('\n\n');
+
+            if (body.length > 60000) {
+              body = `${body.slice(0, 59900)}\n\n... (truncated to stay below GitHub issue body limit)`;
+            }
+
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `[ALERT] Monthly Gems CI Failed (${failedSummary}) - ${month}`,
+              body,
+              labels: ['gems', 'automated-alert'],
+            });

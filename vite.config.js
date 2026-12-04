@@ -52,8 +52,10 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     include: ['src/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
-    deps: {
-      inline: [/^@exodus\/bytes/, /^html-encoding-sniffer/],
+    server: {
+      deps: {
+        inline: [/^@exodus\/bytes/, /^html-encoding-sniffer/],
+      },
     },
   },
 })

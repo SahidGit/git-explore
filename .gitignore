@@ -60,6 +60,7 @@ build/
 # Testing
 coverage/
 .nyc_output/
+reports/
 
 # OS
 Thumbs.db
