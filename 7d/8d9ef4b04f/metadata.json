@@ -3,7 +3,7 @@
   "checkpoint_id": "7d8d9ef4b04f",
   "strategy": "manual-commit",
   "branch": "main",
-  "checkpoints_count": 2,
+  "checkpoints_count": 6,
   "files_touched": [
     ".github/workflows/gems-monthly.yml"
   ],
@@ -13,22 +13,28 @@
       "transcript": "/7d/8d9ef4b04f/0/full.jsonl",
       "content_hash": "/7d/8d9ef4b04f/0/content_hash.txt",
       "prompt": ""
+    },
+    {
+      "metadata": "/7d/8d9ef4b04f/1/metadata.json",
+      "transcript": "/7d/8d9ef4b04f/1/full.jsonl",
+      "content_hash": "/7d/8d9ef4b04f/1/content_hash.txt",
+      "prompt": ""
     }
   ],
   "token_usage": {
-    "input_tokens": 83538,
+    "input_tokens": 347557,
     "cache_creation_tokens": 0,
     "cache_read_tokens": 277834,
-    "output_tokens": 1017,
-    "api_call_count": 5
+    "output_tokens": 1062,
+    "api_call_count": 6
   },
   "redaction": {
-    "replacements": 0,
+    "replacements": 2,
     "layers": {
       "betterleaks": 0,
       "connection_string": 0,
       "credential_key": 0,
-      "credential_value": 0,
+      "credential_value": 2,
       "credentialed_uri": 0,
       "entropy": 0,
       "key_context": 0,
