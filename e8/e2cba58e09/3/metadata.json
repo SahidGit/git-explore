@@ -1,0 +1,48 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "e8e2cba58e09",
+  "session_id": "4fac3c7f-3dde-438b-b5e7-d1de1c9c2fbc",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-04T20:05:54.7170458Z",
+  "branch": "main",
+  "checkpoints_count": 1,
+  "save_step_count": 1,
+  "files_touched": [
+    ".github/workflows/gems-monthly.yml",
+    "tests/gems.test.mjs"
+  ],
+  "agent": "Antigravity",
+  "model": "",
+  "turn_id": "320873d039fd",
+  "token_usage": {
+    "input_tokens": 123635,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 1355452,
+    "output_tokens": 17736,
+    "api_call_count": 19
+  },
+  "session_token_usage": {
+    "input_tokens": 123635,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 1355452,
+    "output_tokens": 17736,
+    "api_call_count": 19
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 1
+  }
+}
