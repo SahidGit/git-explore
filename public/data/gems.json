@@ -1,27 +1,51 @@
 {
   "criteriaVersion": 2,
-  "evaluatedAt": "2026-12-04T19:32:45.242Z",
+  "evaluatedAt": "2027-01-01T14:20:49.812Z",
   "runSummary": {
-    "evaluatedAt": "2026-12-04T19:32:45.242Z",
+    "evaluatedAt": "2027-01-01T14:20:49.812Z",
     "criteriaVersion": 2,
     "totalEntries": 28,
     "statusCounts": {
-      "eligible": 8,
+      "eligible": 10,
       "pendingReview": 5,
-      "belowThreshold": 15,
+      "belowThreshold": 13,
       "unavailable": 0,
       "unknown": 0
     },
     "staleCount": 0,
     "apiCallsMade": 114,
-    "rateLimitRemaining": 4909,
+    "rateLimitRemaining": 4912,
     "anomalyGuard": {
       "passed": true,
-      "statusChangedCount": 0,
+      "statusChangedCount": 2,
       "threshold": 0.25
     }
   },
-  "changes": [],
+  "changes": [
+    {
+      "type": "tier",
+      "id": "thinkwatch-lite",
+      "repo": "ThinkWatchProject/ThinkWatch-Lite",
+      "from": "gem",
+      "to": "under-the-radar"
+    },
+    {
+      "type": "status",
+      "id": "gh-secure",
+      "repo": "GitHubSecurityLab/gh-secure",
+      "from": "below-threshold",
+      "to": "eligible",
+      "reasons": []
+    },
+    {
+      "type": "status",
+      "id": "lossless-cut",
+      "repo": "mifi/lossless-cut",
+      "from": "below-threshold",
+      "to": "eligible",
+      "reasons": []
+    }
+  ],
   "items": [
     {
       "id": "opendots",
@@ -40,8 +64,8 @@
       "installCommand": "npm install @copilotkit/opendots",
       "isUnderTheRadar": true,
       "description": "Your always-on AI coworkers that move between text, calls, and Slack.",
-      "stars": 6872,
-      "forks": 1008,
+      "stars": 6986,
+      "forks": 1026,
       "language": "TypeScript",
       "license": "MIT",
       "topics": [],
@@ -55,7 +79,7 @@
         {
           "id": "min-repo-age",
           "kind": "auto",
-          "detail": "Repository age (66 days) is below required 730 days for tier \"gem\""
+          "detail": "Repository age (93 days) is below required 730 days for tier \"gem\""
         },
         {
           "id": "tagged-release-required",
@@ -69,7 +93,7 @@
         }
       ],
       "verifiedReview": null,
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "fieldwatch",
@@ -85,8 +109,8 @@
       "installCommand": "git clone https://github.com/OffGridPete/Fieldwatch.git",
       "isUnderTheRadar": true,
       "description": "Receive-only Wi-Fi and Bluetooth LE observer for Android. MIT.",
-      "stars": 5059,
-      "forks": 575,
+      "stars": 5346,
+      "forks": 598,
       "language": "Kotlin",
       "license": "MIT",
       "topics": [],
@@ -100,7 +124,7 @@
         {
           "id": "min-repo-age",
           "kind": "auto",
-          "detail": "Repository age (79 days) is below required 730 days for tier \"gem\""
+          "detail": "Repository age (107 days) is below required 730 days for tier \"gem\""
         },
         {
           "id": "min-recent-contributors",
@@ -114,7 +138,7 @@
         }
       ],
       "verifiedReview": null,
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "clearai-dsh",
@@ -131,8 +155,8 @@
       "installCommand": "npm install -g clearai-dsh",
       "isUnderTheRadar": true,
       "description": "ClearAI：以本体为纲的原生 DSH 插件 —— 经证据核验的研究长成可浏览的领域本体。 · ClearAI: an ontology-first DSH agent preset — evidence-checked research that grows into a domain ontology.",
-      "stars": 700,
-      "forks": 18,
+      "stars": 647,
+      "forks": 21,
       "language": "JavaScript",
       "license": "Apache-2.0",
       "topics": [
@@ -155,7 +179,7 @@
         {
           "id": "min-repo-age",
           "kind": "auto",
-          "detail": "Repository age (83 days) is below required 180 days for tier \"under-the-radar\""
+          "detail": "Repository age (111 days) is below required 180 days for tier \"under-the-radar\""
         },
         {
           "id": "issue-responsiveness",
@@ -164,7 +188,7 @@
         }
       ],
       "verifiedReview": null,
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "madeira",
@@ -180,8 +204,8 @@
       "installCommand": "brew install willfaust/madeira/cli",
       "isUnderTheRadar": true,
       "description": "Run x86-64 Windows PC games on jailed iOS via FEX-Emu + Wine + DXMT",
-      "stars": 3376,
-      "forks": 458,
+      "stars": 3655,
+      "forks": 525,
       "language": "C",
       "license": "GPL-3.0",
       "topics": [],
@@ -195,7 +219,7 @@
         {
           "id": "min-repo-age",
           "kind": "auto",
-          "detail": "Repository age (272 days) is below required 730 days for tier \"gem\""
+          "detail": "Repository age (299 days) is below required 730 days for tier \"gem\""
         },
         {
           "id": "issue-responsiveness",
@@ -204,7 +228,7 @@
         }
       ],
       "verifiedReview": null,
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "thinkwatch-lite",
@@ -222,8 +246,8 @@
       "installCommand": "npm install -g thinkwatch-lite",
       "isUnderTheRadar": true,
       "description": "Local gateway for Claude Code, Codex and other AI clients on macOS, Windows and Linux: switch upstreams without touching clients, keep API keys from relays, cut off malicious tool calls, trace every request.",
-      "stars": 1000,
-      "forks": 8,
+      "stars": 917,
+      "forks": 9,
       "language": "TypeScript",
       "license": "MIT",
       "topics": [
@@ -251,14 +275,14 @@
       "githubUrl": "https://github.com/ThinkWatchProject/ThinkWatch-Lite",
       "avatarUrl": "https://avatars.githubusercontent.com/u/273144823?v=4",
       "ownerLogin": "ThinkWatchProject",
-      "tier": "gem",
+      "tier": "under-the-radar",
       "status": "below-threshold",
       "stale": false,
       "failingCriteria": [
         {
           "id": "min-repo-age",
           "kind": "auto",
-          "detail": "Repository age (83 days) is below required 730 days for tier \"gem\""
+          "detail": "Repository age (111 days) is below required 180 days for tier \"under-the-radar\""
         },
         {
           "id": "issue-responsiveness",
@@ -267,7 +291,7 @@
         }
       ],
       "verifiedReview": null,
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "gh-secure",
@@ -286,9 +310,9 @@
       "installCommand": "gh extension install GitHubSecurityLab/gh-secure",
       "isUnderTheRadar": true,
       "description": "A GitHub CLI extension to enable security features on repositories following best practices from GitHub Security Lab.",
-      "stars": 761,
-      "forks": 112,
-      "language": "Shell",
+      "stars": 884,
+      "forks": 128,
+      "language": "Go",
       "license": "MIT",
       "topics": [
         "gh-extension",
@@ -299,20 +323,9 @@
       "avatarUrl": "https://avatars.githubusercontent.com/u/127101480?v=4",
       "ownerLogin": "GitHubSecurityLab",
       "tier": "under-the-radar",
-      "status": "below-threshold",
+      "status": "eligible",
       "stale": false,
-      "failingCriteria": [
-        {
-          "id": "min-repo-age",
-          "kind": "auto",
-          "detail": "Repository age (157 days) is below required 180 days for tier \"under-the-radar\""
-        },
-        {
-          "id": "recent-push",
-          "kind": "auto",
-          "detail": "Last push was 63 days ago (limit: 60 days for \"under-the-radar\")"
-        }
-      ],
+      "failingCriteria": [],
       "verifiedReview": {
         "issueResponsiveness": {
           "verifiedAt": "2026-10-15T09:30:00Z",
@@ -325,7 +338,7 @@
           "notes": "Audited under GitHub Security Lab engineering and release practices."
         }
       },
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "vlc",
@@ -348,8 +361,8 @@
       "installCommand": "winget install VideoLAN.VLC",
       "isLegend": true,
       "description": "VLC media player - plays everything, runs anywhere. Code here: https://code.videolan.org/videolan/vlc",
-      "stars": 20694,
-      "forks": 6494,
+      "stars": 21041,
+      "forks": 6565,
       "language": "C",
       "license": "GPL-2.0",
       "topics": [
@@ -380,7 +393,7 @@
           "notes": "VideoLAN maintains an active Bugzilla and GitLab tracker with daily triage."
         }
       },
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "localsend",
@@ -403,8 +416,8 @@
       "installCommand": "winget install LocalSend.LocalSend",
       "isLegend": true,
       "description": "An open-source cross-platform alternative to AirDrop",
-      "stars": 102223,
-      "forks": 5945,
+      "stars": 107769,
+      "forks": 6358,
       "language": "Dart",
       "license": "Apache-2.0",
       "topics": [
@@ -427,7 +440,7 @@
         }
       ],
       "verifiedReview": null,
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "sharex",
@@ -444,8 +457,8 @@
       "installCommand": "winget install ShareX.ShareX",
       "isLegend": true,
       "description": "ShareX is a free and open-source application that enables users to capture or record any area of their screen with a single keystroke. It also supports uploading images, text, and various file types to a wide range of destinations.",
-      "stars": 41683,
-      "forks": 4135,
+      "stars": 42936,
+      "forks": 4218,
       "language": "C#",
       "license": "GPL-3.0",
       "topics": [
@@ -484,7 +497,7 @@
         }
       ],
       "verifiedReview": null,
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "handbrake",
@@ -503,8 +516,8 @@
       "installCommand": "winget install HandBrake.HandBrake",
       "isLegend": true,
       "description": "HandBrake's development repository ",
-      "stars": 25238,
-      "forks": 1774,
+      "stars": 25712,
+      "forks": 1822,
       "language": "C",
       "license": "NOASSERTION",
       "topics": [
@@ -531,7 +544,7 @@
         }
       ],
       "verifiedReview": null,
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "bleachbit",
@@ -547,32 +560,32 @@
       "downloadUrl": "https://www.bleachbit.org/download",
       "installCommand": "winget install BleachBit.BleachBit",
       "isLegend": true,
-      "description": "BleachBit system cleaner for Windows and Linux",
-      "stars": 7687,
-      "forks": 494,
+      "description": "Free, open source CCleaner alternative for Windows and Linux. Free up disk space, protect your privacy, and shred sensitive files. No ads or telemetry.",
+      "stars": 7959,
+      "forks": 500,
       "language": "Python",
       "license": "GPL-3.0",
       "topics": [
         "antiforensics",
         "bleachbit",
+        "cache-cleaner",
         "ccleaner-alternative",
         "cleaner",
         "cross-platform",
-        "desktop-app",
         "disk-cleaner",
-        "free",
-        "gplv3",
-        "gui",
+        "disk-cleanup",
+        "disk-space",
+        "file-shredder",
         "linux",
-        "linux-desktop",
-        "open-source",
+        "linux-cleaner",
+        "pc-cleaner",
         "privacy",
+        "privacy-tools",
         "python",
-        "security",
+        "secure-delete",
         "system-cleaner",
-        "tui",
         "windows",
-        "windows-desktop"
+        "windows-cleaner"
       ],
       "githubUrl": "https://github.com/bleachbit/bleachbit",
       "avatarUrl": "https://avatars.githubusercontent.com/u/11513530?v=4",
@@ -593,7 +606,7 @@
           "notes": "Verified source code audit and secure wipe implementation."
         }
       },
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "lazygit",
@@ -609,8 +622,8 @@
       "downloadUrl": "https://github.com/jesseduffield/lazygit/releases",
       "installCommand": "brew install lazygit",
       "description": "simple terminal UI for git commands",
-      "stars": 84310,
-      "forks": 3252,
+      "stars": 84913,
+      "forks": 3263,
       "language": "Go",
       "license": "MIT",
       "topics": [
@@ -628,7 +641,7 @@
         {
           "id": "min-recent-contributors",
           "kind": "auto",
-          "detail": "Found only 3 recent contributor author(s) in sample (minimum 5 required for \"legend\")"
+          "detail": "Found only 1 recent contributor author(s) in sample (minimum 5 required for \"legend\")"
         },
         {
           "id": "issue-responsiveness",
@@ -637,7 +650,7 @@
         }
       ],
       "verifiedReview": null,
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "starship",
@@ -654,8 +667,8 @@
       "downloadUrl": "https://starship.rs/guide/#%F0%9F%9A%80-installation",
       "installCommand": "cargo install starship --locked",
       "description": "☄🌌️  The minimal, blazing-fast, and infinitely customizable prompt for any shell!",
-      "stars": 61166,
-      "forks": 2899,
+      "stars": 61538,
+      "forks": 2832,
       "language": "Rust",
       "license": "ISC",
       "topics": [
@@ -686,7 +699,7 @@
         }
       ],
       "verifiedReview": null,
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "ripgrep",
@@ -702,8 +715,8 @@
       "downloadUrl": "https://github.com/BurntSushi/ripgrep/releases",
       "installCommand": "cargo install ripgrep",
       "description": "ripgrep recursively searches directories for a regex pattern while respecting your gitignore",
-      "stars": 70774,
-      "forks": 3489,
+      "stars": 71498,
+      "forks": 3130,
       "language": "Rust",
       "license": "Unlicense",
       "topics": [
@@ -731,7 +744,7 @@
           "notes": "Maintainer regularly triages issues and PRs within standard 48-72 hour windows."
         }
       },
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "zoxide",
@@ -747,8 +760,8 @@
       "downloadUrl": "https://github.com/ajeetdsouza/zoxide/releases",
       "installCommand": "cargo install zoxide --locked",
       "description": "A smarter cd command. Supports all major shells.",
-      "stars": 41010,
-      "forks": 1046,
+      "stars": 41396,
+      "forks": 1094,
       "language": "Rust",
       "license": "MIT",
       "topics": [
@@ -787,7 +800,7 @@
         }
       ],
       "verifiedReview": null,
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "ollama",
@@ -804,8 +817,8 @@
       "downloadUrl": "https://ollama.com/download",
       "installCommand": "curl -fsSL https://ollama.com/install.sh | sh",
       "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
-      "stars": 189122,
-      "forks": 19394,
+      "stars": 192115,
+      "forks": 20060,
       "language": "Go",
       "license": "MIT",
       "topics": [
@@ -838,7 +851,7 @@
         }
       ],
       "verifiedReview": null,
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "jan",
@@ -855,8 +868,8 @@
       "downloadUrl": "https://jan.ai/download",
       "installCommand": "winget install JanDevel.Jan",
       "description": "Jan is an open source alternative to ChatGPT that runs 100% offline on your computer.",
-      "stars": 46415,
-      "forks": 3322,
+      "stars": 47010,
+      "forks": 3411,
       "language": "Rust",
       "license": "NOASSERTION",
       "topics": [
@@ -888,7 +901,7 @@
         }
       ],
       "verifiedReview": null,
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "fabric",
@@ -904,8 +917,8 @@
       "downloadUrl": "https://github.com/danielmiessler/fabric/releases",
       "installCommand": "go install github.com/danielmiessler/fabric@latest",
       "description": "Fabric is an open-source framework for augmenting humans using AI. It provides a modular system for solving specific problems using a crowdsourced set of AI prompts that can be used anywhere.",
-      "stars": 44853,
-      "forks": 4384,
+      "stars": 45054,
+      "forks": 4483,
       "language": "Go",
       "license": "MIT",
       "topics": [
@@ -925,7 +938,7 @@
         {
           "id": "min-repo-age",
           "kind": "auto",
-          "detail": "Repository age (1065 days) is below required 1095 days for tier \"legend\""
+          "detail": "Repository age (1093 days) is below required 1095 days for tier \"legend\""
         },
         {
           "id": "issue-responsiveness",
@@ -934,7 +947,7 @@
         }
       ],
       "verifiedReview": null,
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "llama-cpp",
@@ -953,8 +966,8 @@
       "installCommand": "brew install llama.cpp",
       "isLegend": true,
       "description": "LLM inference in C/C++",
-      "stars": 137292,
-      "forks": 26533,
+      "stars": 141516,
+      "forks": 28260,
       "language": "C++",
       "license": "MIT",
       "topics": [
@@ -973,7 +986,7 @@
           "notes": "Georgi Gerganov and ggerganov team maintain high daily commit and issue resolution pace."
         }
       },
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "kdenlive",
@@ -991,8 +1004,8 @@
       "installCommand": "winget install KDE.Kdenlive",
       "isLegend": true,
       "description": "Free and open source video editor, based on MLT Framework and KDE Frameworks",
-      "stars": 6256,
-      "forks": 602,
+      "stars": 6468,
+      "forks": 650,
       "language": "C++",
       "license": "GPL-3.0",
       "topics": [],
@@ -1015,7 +1028,7 @@
           "notes": "KDE e.V. Bugzilla and GitLab tracker triaged weekly."
         }
       },
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "stirling-pdf",
@@ -1033,8 +1046,8 @@
       "installCommand": "docker run -d -p 8080:8080 frooodle/s-pdf:latest",
       "isLegend": true,
       "description": "#1 PDF Application on GitHub that lets you edit PDFs on any device anywhere",
-      "stars": 98126,
-      "forks": 9348,
+      "stars": 100453,
+      "forks": 8954,
       "language": "TypeScript",
       "license": "NOASSERTION",
       "topics": [
@@ -1071,7 +1084,7 @@
           "notes": "Anthony Stirling and maintainers actively review PRs and issue tracker."
         }
       },
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "keepassxc",
@@ -1090,8 +1103,8 @@
       "isSecuritySensitive": true,
       "isLegend": true,
       "description": "KeePassXC is a cross-platform community-driven port of the Windows application “KeePass Password Safe”.",
-      "stars": 30390,
-      "forks": 2105,
+      "stars": 31042,
+      "forks": 2197,
       "language": "C++",
       "license": "NOASSERTION",
       "topics": [
@@ -1133,7 +1146,7 @@
           "notes": "Audited under the European Commission EU-FOSSA 2 initiative."
         }
       },
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "lossless-cut",
@@ -1150,8 +1163,8 @@
       "installCommand": "winget install mifi.lossless-cut",
       "isLegend": true,
       "description": "The swiss army knife of lossless video/audio editing",
-      "stars": 46711,
-      "forks": 2406,
+      "stars": 47878,
+      "forks": 2531,
       "language": "TypeScript",
       "license": "GPL-2.0",
       "topics": [
@@ -1170,22 +1183,16 @@
       "avatarUrl": "https://avatars.githubusercontent.com/u/402547?v=4",
       "ownerLogin": "mifi",
       "tier": "legend",
-      "status": "below-threshold",
+      "status": "eligible",
       "stale": false,
-      "failingCriteria": [
-        {
-          "id": "min-recent-contributors",
-          "kind": "auto",
-          "detail": "Found only 4 recent contributor author(s) in sample (minimum 5 required for \"legend\")"
-        }
-      ],
+      "failingCriteria": [],
       "verifiedReview": {
         "issueResponsiveness": {
           "verifiedAt": "2026-11-02T00:00:00Z",
           "notes": "Mikael Finstad maintains high response cadence on GitHub issues."
         }
       },
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "fd",
@@ -1202,8 +1209,8 @@
       "installCommand": "cargo install fd-find",
       "isLegend": true,
       "description": "A simple, fast and user-friendly alternative to 'find'",
-      "stars": 45400,
-      "forks": 1411,
+      "stars": 45712,
+      "forks": 1331,
       "language": "Rust",
       "license": "Apache-2.0",
       "topics": [
@@ -1230,7 +1237,7 @@
           "notes": "Verified active maintainer issue responses and PR merges in December 2026 (#2248-#2252)."
         }
       },
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "fzf",
@@ -1248,8 +1255,8 @@
       "installCommand": "brew install fzf",
       "isLegend": true,
       "description": ":cherry_blossom: A command-line fuzzy finder",
-      "stars": 84816,
-      "forks": 3472,
+      "stars": 85192,
+      "forks": 3142,
       "language": "Go",
       "license": "MIT",
       "topics": [
@@ -1277,7 +1284,7 @@
           "notes": "Verified junegunn actively responding to and closing issues in December 2026 (#4971, #4972)."
         }
       },
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "yt-dlp",
@@ -1294,8 +1301,8 @@
       "installCommand": "winget install yt-dlp.yt-dlp",
       "isLegend": true,
       "description": "A feature-rich command-line audio/video downloader",
-      "stars": 212884,
-      "forks": 18893,
+      "stars": 220032,
+      "forks": 19512,
       "language": "Python",
       "license": "Unlicense",
       "topics": [
@@ -1320,7 +1327,7 @@
           "notes": "Verified daily maintainer triage and issue comments across December 2026 (#18179-#18184)."
         }
       },
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "syncthing",
@@ -1339,8 +1346,8 @@
       "installCommand": "winget install Syncthing.Syncthing",
       "isLegend": true,
       "description": "Open Source Continuous File Synchronization",
-      "stars": 91292,
-      "forks": 5643,
+      "stars": 92425,
+      "forks": 5734,
       "language": "Go",
       "license": "MPL-2.0",
       "topics": [
@@ -1362,7 +1369,7 @@
           "notes": "Verified continuous maintainer issue triage and resolution in December 2026 (#10979, #10980)."
         }
       },
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     },
     {
       "id": "vllm",
@@ -1380,8 +1387,8 @@
       "installCommand": "pip install vllm",
       "isLegend": true,
       "description": "A high-throughput and memory-efficient inference and serving engine for LLMs",
-      "stars": 98208,
-      "forks": 25728,
+      "stars": 100007,
+      "forks": 27129,
       "language": "Python",
       "license": "Apache-2.0",
       "topics": [
@@ -1419,7 +1426,7 @@
           "notes": "Verified high-velocity issue and PR triage by vLLM maintainers in December 2026."
         }
       },
-      "evaluatedAt": "2026-12-04T19:32:45.242Z"
+      "evaluatedAt": "2027-01-01T14:20:49.812Z"
     }
   ]
 }
